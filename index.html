@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Morgan - Full Stack Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            sticky: top;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Portfolio Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        /* Blog Section */
+        .blog-posts {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .blog-post {
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .blog-post.active {
+            border-left-color: var(--primary-dark);
+        }
+
+        .blog-header {
+            margin-bottom: 1rem;
+        }
+
+        .blog-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-post h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: color 0.2s;
+        }
+
+        .blog-post h3:hover {
+            color: var(--primary-dark);
+        }
+
+        .blog-excerpt {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .blog-full {
+            display: none;
+            margin-top: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .blog-full.show {
+            display: block;
+        }
+
+        .read-more {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .read-more:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-light);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Hidden helper */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">AM</div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')" class="active">Home</a></li>
+                <li><a onclick="showSection('about')">About</a></li>
+                <li><a onclick="showSection('portfolio')">Portfolio</a></li>
+                <li><a onclick="showSection('blog')">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>Hi, I'm Alex Morgan</h1>
+                <p>Full Stack Developer | Open Source Enthusiast | Coffee Lover</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="showSection('portfolio')">View My Work</button>
+                    <button class="btn btn-secondary">Download Resume</button>
+                </div>
+                <p style="color: var(--text-light); margin-top: 2rem;">
+                    I build modern web applications and contribute to open source. Currently focused on React, Node.js, and cloud technologies.
+                </p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Who I Am</h3>
+                    <p>I'm a full stack developer with 5+ years of experience building web applications at scale. I love solving complex problems and learning new technologies.</p>
+                    <p>When I'm not coding, you'll find me contributing to open source, writing technical articles, or exploring new frameworks and tools.</p>
+                    <p>I'm passionate about clean code, user experience, and building products that make a real impact.</p>
+                </div>
+                <div class="about-text">
+                    <h3>Skills & Expertise</h3>
+                    <div class="skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">GraphQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🚀</div>
+                    <div class="project-content">
+                        <h3>AI Task Manager</h3>
+                        <p>A smart task management app with AI-powered prioritization and natural language processing.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">AI/ML</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📊</div>
+                    <div class="project-content">
+                        <h3>Analytics Dashboard</h3>
+                        <p>Real-time analytics dashboard for tracking application metrics and user behavior.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">D3.js</span>
+                            <span class="tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🛒</div>
+                    <div class="project-content">
+                        <h3>E-Commerce Platform</h3>
+                        <p>Full-featured e-commerce platform with payment processing and inventory management.</p>
+                        <div class="project-tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Stripe</span>
+                            <span class="tag">AWS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">💬</div>
+                    <div class="project-content">
+                        <h3>Real-time Chat App</h3>
+                        <p>Collaborative chat application with WebSocket support and end-to-end encryption.</p>
+                        <div class="project-tags">
+                            <span class="tag">WebSocket</span>
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🎨</div>
+                    <div class="project-content">
+                        <h3>Design System</h3>
+                        <p>Comprehensive component library and design system for enterprise applications.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Storybook</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🔧</div>
+                    <div class="project-content">
+                        <h3>CLI Tool Library</h3>
+                        <p>Open-source library for building modern command-line tools in JavaScript.</p>
+                        <div class="project-tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">CLI</span>
+                            <span class="tag">npm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog">
+            <h2>Latest Articles</h2>
+            <div class="blog-posts">
+                <div class="blog-post">
+                    <div class="blog-header">
+                        <div class="blog-date">June 5, 2026</div>
+                        <h3 onclick="toggleBlog(this)">React 19: What's New and What You Need to Know</h3>
+                    </div>
+                    <p class="blog-excerpt">React 19 brings significant performance improvements and new features. In this deep dive, I explore the key changes...</p>
+                    <span class="read-more" onclick="toggleBlog(this.parentElement.querySelector('h3'))">Read more →</span>
+                    <div class="blog-full">
+                        <p>React 19 introduces several game-changing features that will transform how we build applications. From improved Server Components to new hooks, this release is packed with powerful updates.</p>
+                        <p style="margin-top: 1rem;">The new useTransition hook provides better control over asynchronous operations, while the enhanced Suspense API makes code splitting more intuitive. I've been experimenting with these features in production, and the results are impressive.</p>
+                        <p style="margin-top: 1rem;">If you're building modern React applications, this release is a must-read. The improvements in bundling and performance optimization alone justify upgrading.</p>
+                    </div>
+                </div>
+
+                <div class="blog-post">
+                    <div class="blog-header">
+                        <div class="blog-date">May 28, 2026</div>
+                        <h3 onclick="toggleBlog(this)">Building Scalable APIs with Node.js and PostgreSQL</h3>
+                    </div>
+                    <p class="blog-excerpt">Learn best practices for designing APIs that can handle millions of requests. I'll cover caching, database optimization, and more...</p>
+                    <span class="read-more" onclick="toggleBlog(this.parentElement.querySelector('h3'))">Read more →</span>
+                    <div class="blog-full">
+                        <p>Scalability is often an afterthought, but it should be a primary concern from day one. In this article, I share lessons learned from scaling APIs to millions of requests per day.</p>
+                        <p style="margin-top: 1rem;">The foundation starts with proper database design. Indexing, query optimization, and understanding your access patterns are crucial. Beyond the database, caching strategies at multiple levels—from Redis to CDN—make a huge difference.</p>
+                        <p style="margin-top: 1rem;">I'll also cover monitoring, alerting, and how to gracefully handle failure scenarios. These practices have helped me build APIs that are both fast and reliable.</p>
+                    </div>
+                </div>
+
+                <div class="blog-post">
+                    <div class="blog-header">
+                        <div class="blog-date">May 15, 2026</div>
+                        <h3 onclick="toggleBlog(this)">Understanding TypeScript's Advanced Types</h3>
+                    </div>
+                    <p class="blog-excerpt">A comprehensive guide to generics, conditional types, mapped types, and more. Perfect for developers looking to master TypeScript...</p>
+                    <span class="read-more" onclick="toggleBlog(this.parentElement.querySelector('h3'))">Read more →</span>
+                    <div class="blog-full">
+                        <p>TypeScript's advanced type system is powerful but can be intimidating. Let me break down the concepts that will level up your TypeScript game.</p>
+                        <p style="margin-top: 1rem;">Generics are the foundation of reusable, type-safe code. Conditional types allow you to create types that depend on other types. Mapped types enable you to transform existing types into new ones. Together, these features unlock incredible possibilities.</p>
+                        <p style="margin-top: 1rem;">By mastering these advanced features, you'll write more maintainable code and catch more bugs at compile time rather than runtime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" title="GitHub">GitHub</a>
+                <a href="#" title="Twitter">Twitter</a>
+                <a href="#" title="LinkedIn">LinkedIn</a>
+                <a href="#" title="Email">Email</a>
+            </div>
+            <p class="footer-text">© 2026 Alex Morgan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update active nav link
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleBlog(element) {
+            const post = element.closest('.blog-post');
+            const fullContent = post.querySelector('.blog-full');
+            fullContent.classList.toggle('show');
+
+            // Update button text
+            const readMore = post.querySelector('.read-more');
+            if (fullContent.classList.contains('show')) {
+                readMore.textContent = '← Read less';
+            } else {
+                readMore.textContent = 'Read more →';
+            }
+        }
+    </script>
+</body>
+</html>
